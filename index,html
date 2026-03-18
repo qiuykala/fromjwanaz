@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>احبكم</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: #ffe6f0;
+    font-family: Arial, sans-serif;
+    cursor: none;
+}
+
+.background-text {
+    position: absolute;
+    width: 400%;
+    height: 400%;
+    display: flex;
+    flex-wrap: wrap;
+    transform: rotate(-20deg);
+}
+
+.background-text span {
+    font-size: 32px;
+    color: #ff3399;
+    margin: 8px;
+    white-space: nowrap;
+}
+
+.cursor-heart {
+    position: absolute;
+    font-size: 22px;
+    pointer-events: none;
+    animation: float 1s ease-out forwards;
+}
+
+@keyframes float {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-60px) scale(1.6); }
+}
+</style>
+</head>
+<body>
+
+<div class="background-text">
+<script>
+let text = "احبكم جود ميرال ساره اميره ريم روى حصه رغد لمى ليان ";
+for (let i = 0; i < 900; i++) {
+    document.write("<span>" + text + "</span>");
+}
+</script>
+</div>
+
+<script>
+document.addEventListener('mousemove', function(e){
+    for (let i=0; i<4; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'cursor-heart';
+        heart.textContent = '❤️';
+        heart.style.left = e.pageX + (Math.random()*20-10) + 'px';
+        heart.style.top = e.pageY + (Math.random()*20-10) + 'px';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1000);
+    }
+});
+</script>
+
+</body>
+</html>
